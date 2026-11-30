@@ -4,7 +4,7 @@ Rally length closely tracks how much a point matters. Winning a point at 30-40 g
 
 Most of the 30-40 vs 0-40 gap comes after the return rather than from unreturned serves. But at 0-40, returners do swing more freely and miss a bit more often, and they get more returns in at 30-40. That's despite first serves landing just as close to the lines, and if anything being slightly faster at 30-40. At 30-40, servers slightly ease off their second serve speed
 
-Tags: Rally length, Break points, Return
+Tags: Rally length, Break points, Return, -Surface comparison
 Data: Men's hard courts 2020–26: Australian Open, hard-court Masters and ATP Finals (Infosys ball tracking), 480,351 points
 Alt: Diamond-shaped map of average shots per rally at every game score, men's hard courts 2020–26, against an overall average of 4.1. Rallies are shortest when the server is well ahead (2.9 at 40-0, 3.3 at 40-15, 3.4 at 30-0) and longest at the scores that matter most: 4.7 at 30-40 and at advantage returner, 4.5 at deuce and 15-30. The other break points are shorter: 4.1 at 15-40 and 4.0 at 0-40.
 X: https://x.com/mattracquet/status/2127433697053774017
