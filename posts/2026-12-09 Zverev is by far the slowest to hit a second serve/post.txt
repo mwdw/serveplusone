@@ -1,0 +1,10 @@
+Zverev is by far the slowest to hit a second serve
+
+Zverev is a complete outlier for how long he takes between 1st and 2nd serves, and this year's US Open was even worse than usual. Often 20+ ball bounces and 20 seconds (more than double the tour avg)
+
+Interestingly it doesn't look like Zverev used to do this. Pre-2021 he was only a second slower than tour average, around the same time that he had a severe case of yips on serve. I do wonder whether Zverev's new-ish superstitions around increased ball bouncing have enabled a more consistent serve at the expense of interminable dead time for viewers at home.
+
+Tags: Second serve, Zverev, US Open
+Data: US Open men's singles 2023–26, US Open point feed and IBM SlamTracker; 37,747 second serves timed
+Alt: Median seconds from first-serve contact to second-serve contact at the US Open, 2023–26, against a tour median of 9.8 seconds across 129 players. Zverev is by far the slowest at 17.4 seconds, rising to 20.6 at the 2026 US Open; next are Auger-Aliassime (14.8) and Djokovic (14.2). The quickest among the year-end top 20 are Cobolli (7.7), Medvedev (7.8) and Paul (7.9).
+X: https://x.com/mattracquet/status/2130669847839420768
