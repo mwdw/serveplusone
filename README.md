@@ -33,6 +33,8 @@ Each post is a folder inside `posts/`, containing your chart image(s) and a text
 
 **Videos:** MP4 is safest. GitHub's website accepts files up to 25 MB; for bigger ones use GitHub Desktop (up to 100 MB). Add `Autoplay: yes` to make a post's videos play silently on a loop, which suits short animated charts.
 
+**Links and hover previews:** write links as `[words](address)`. On a computer, hovering a link opens a small preview: a link to one of our posts (`[this](/posts/how-close-to-the-line)`) shows its chart and opening lines, a Wikipedia link shows the article's intro, and any other site shows its title, description and picture. Previews inside previews open too. Outside links are looked up when the site updates, so nothing extra is needed.
+
 **Quoting a post on X:** paste its link on its own line in the writing. It becomes a small card with the author, date, text and a link to the original.
 
 **Summary somewhere else:** add a `Summary:` line at the bottom with the text for the home page and Google. The writing then starts straight after the title, in the order you wrote it, so a chart or video filename can come before the first paragraph.
