@@ -35,7 +35,7 @@ type PostMeta = {
 };
 type Index = { posts: Record<string, PostMeta>; topics: Record<string, { name: string; posts: string[] }>; links: Record<string, LinkMeta> };
 type Target = { type: 'post' | 'topic' | 'link'; key: string };
-type Pop = { el: HTMLElement; link: HTMLAnchorElement | null; parent: Pop | null; depth: number; pinned: boolean; closeT?: number; dying?: boolean };
+type Pop = { el: HTMLElement; link: HTMLAnchorElement | null; key: string; parent: Pop | null; depth: number; pinned: boolean; closeT?: number; dying?: boolean };
 
 const OPEN_DELAY = 380;
 const OPEN_DELAY_WARM = 140; // once a preview is open, the next comes quicker
@@ -66,13 +66,27 @@ function targetOf(a: HTMLAnchorElement): Target | null {
   try { u = new URL(a.href, location.href); } catch { return null; }
   if (SITE_HOSTS.has(u.host)) {
     const post = u.pathname.match(/^\/posts\/([^/.]+)\/?$/);
-    if (post) return post[1] === location.pathname.match(/^\/posts\/([^/.]+)/)?.[1] && !a.closest('.popup') ? null : { type: 'post', key: post[1] };
+    if (post) return post[1] === location.pathname.match(/^\/posts\/([^/.]+)/)?.[1] ? null : { type: 'post', key: post[1] };
     const topic = u.pathname.match(/^\/topics\/([^/.]+)\/?$/);
     if (topic) return { type: 'topic', key: topic[1] };
     return null;
   }
   if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
   return { type: 'link', key: u.href };
+}
+
+const keyOf = (t: Target) => `${t.type}:${t.key.replace(/\/$/, '')}`;
+
+/** A link inside a preview that points back at that preview (or one it came from) opens nothing new. */
+function usable(a: HTMLAnchorElement): Target | null {
+  const t = targetOf(a);
+  if (!t) return null;
+  const popEl = a.closest('.popup');
+  if (popEl) {
+    const k = keyOf(t);
+    for (let p = byEl.get(popEl) ?? null; p; p = p.parent) if (p.key === k) return null;
+  }
+  return t;
 }
 
 /* ── Building blocks ───────────────────────────────────────────────── */
@@ -336,7 +350,7 @@ async function open(a: HTMLAnchorElement, t: Target) {
 
   const depth = parent ? parent.depth + 1 : 0;
   const el = shell(depth, t.type === 'link' ? 'pp-out' : 'pp-in');
-  const pop: Pop = { el, link: a, parent, depth, pinned: false };
+  const pop: Pop = { el, link: a, key: keyOf(t), parent, depth, pinned: false };
   pops.push(pop);
   byEl.set(el, pop);
   byLink.set(a, pop);
@@ -418,7 +432,7 @@ function init() {
     if (!a) return;
     const existing = byLink.get(a);
     if (existing) { hold(existing); return; }
-    const t = targetOf(a);
+    const t = usable(a);
     if (!t) return;
     load();
     if (pending?.a === a) return;
