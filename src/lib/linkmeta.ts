@@ -76,7 +76,9 @@ async function wiki(u: URL): Promise<LinkMeta> {
 }
 
 async function xProfile(u: URL, handle: string): Promise<LinkMeta> {
-  const j = await (await get(`https://api.fxtwitter.com/${handle}`, 'application/json')).json();
+  const r = await fetch(`https://api.fxtwitter.com/${handle}`, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`${r.status}`);
+  const j = await r.json();
   const p = j.user ?? {};
   return {
     url: u.href,
