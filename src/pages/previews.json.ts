@@ -15,7 +15,8 @@ export const GET: APIRoute = async () => {
   const posts = await getPosts();
 
   const postData: Record<string, unknown> = {};
-  const outside = new Set<string>([SITE.author.url, ...SITE.author.sameAs]);
+  // Links on the About page, plus every outside link in the posts (added below).
+  const outside = new Set<string>([SITE.author.url, ...SITE.author.sameAs, 'https://theracquet.substack.com/', 'https://courtspeed.com/', 'https://tennistower.co/']);
   for (const p of posts) {
     const d = p.data;
     const img = d.images[0];
