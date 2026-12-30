@@ -1,0 +1,8 @@
+Medvedev's first-serve toss has a direction tell. Djokovic's doesn't
+
+Djokovic has the tightest and most consistent serve toss in tennis and essentially has zero direction tell relative to some rivals. This is one of the reasons, alongside excellent placement, he gets high 1st serve unreturned %’s in certain spots despite serving a bit slower
+
+Tags: First serve, Serve placement, Djokovic, Medvedev, -Serve dominance, -Surface comparison
+Data: Infosys tracking, Australian Open and ATP hard-court events, 2024–26. First serves that landed in: Medvedev 3,228, Djokovic 2,166; body serves left out
+Alt: Two court diagrams showing where Medvedev and Djokovic struck each first serve on hard courts in 2024–26, coloured by whether it landed down the T or wide. Medvedev's contact points are widely scattered and his T and wide averages sit clearly apart, so guessing the direction from the toss is right 64% of the time. Djokovic's are tightly clustered with T and wide averages under 1cm apart, so guessing is right 51% of the time, about a coin flip.
+X: https://x.com/mattracquet/status/2138379177216573887
