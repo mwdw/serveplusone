@@ -137,13 +137,15 @@ const current = (href: string) => (href === '/' ? path === '/' || path === '/ind
       </main>
       <div class="net" aria-hidden="true"></div>
       <footer class="site-footer">
-        <span>© {new Date().getFullYear()} {SITE.author.name}</span>
+        <span>© <span id="year">{new Date().getFullYear()}</span> {SITE.author.name}</span>
         <nav aria-label="Footer">
           <a href={SITE.author.url} rel="me">X</a>
           <a href="/rss.xml">RSS</a>
         </nav>
       </footer>
     </div>
+    {/* Keeps the footer year right on 1 January without a rebuild. */}
+    <script is:inline>document.getElementById('year').textContent = new Date().getFullYear();</script>
     <script is:inline>
       (() => {
         const btn = document.querySelector('[data-theme-toggle]');
